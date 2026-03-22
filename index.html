@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. Justin Q. Zona – Educator & Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #1a2744;
+    --gold: #b8922a;
+    --gold-light: #d4a94a;
+    --cream: #faf8f4;
+    --text: #2c2c2c;
+    --text-light: #5a5a5a;
+    --border: #ddd8ce;
+    --section-bg: #f3f0eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--text); font-size: 17px; line-height: 1.75; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; height: 60px; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+  .nav-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1rem; letter-spacing: 0.04em; font-weight: 600; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.88rem; font-weight: 300; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .hero { background: var(--navy); color: white; padding: 5rem 3rem 4.5rem; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(184,146,42,0.04) 80px, rgba(184,146,42,0.04) 81px), repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(184,146,42,0.04) 80px, rgba(184,146,42,0.04) 81px); pointer-events: none; }
+  .hero-rule { width: 60px; height: 2px; background: var(--gold); margin: 0 auto 1.8rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.6rem; }
+  .hero-subtitle { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.65); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1.6rem; }
+  .hero-tagline { font-size: 1.05rem; font-style: italic; color: var(--gold-light); max-width: 620px; margin: 0 auto 2.4rem; line-height: 1.6; }
+  .hero-cta { display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn { display: inline-block; padding: 0.65rem 1.8rem; border-radius: 2px; font-size: 0.88rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-gold { background: var(--gold); color: white; }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.4); color: rgba(255,255,255,0.85); }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  section { max-width: 860px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.2; }
+  .section-rule { width: 50px; height: 2px; background: var(--gold); margin-bottom: 2rem; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2rem; }
+  .about-stat { border-left: 3px solid var(--gold); padding-left: 1.2rem; }
+  .about-stat .num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--navy); font-weight: 700; line-height: 1; }
+  .about-stat .lbl { font-size: 0.85rem; color: var(--text-light); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  .docs-section { background: var(--section-bg); max-width: 100%; padding: 4rem 2rem; }
+  .docs-inner { max-width: 860px; margin: 0 auto; }
+  .doc-tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .doc-tab { padding: 0.75rem 1.6rem; cursor: pointer; font-size: 0.88rem; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none; font-family: 'Source Serif 4', serif; }
+  .doc-tab:hover { color: var(--navy); }
+  .doc-tab.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
+  .doc-panel { display: none; }
+  .doc-panel.active { display: block; }
+
+  .doc-content { background: white; border: 1px solid var(--border); border-radius: 2px; padding: 2.5rem 3rem; line-height: 1.85; font-size: 0.97rem; }
+  .doc-content h2 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 1.5rem; margin-bottom: 0.3rem; }
+  .doc-subtitle { color: var(--text-light); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .doc-content h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 0.85rem; margin: 1.8rem 0 0.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .doc-content h4 { font-family: 'Source Serif 4', serif; color: var(--navy); font-size: 1rem; font-weight: 600; margin: 1.2rem 0 0.1rem; }
+  .role { font-style: italic; color: var(--text-light); font-size: 0.92rem; margin-bottom: 0.6rem; }
+  .doc-content p { margin-bottom: 1rem; }
+  .doc-content ul { margin: 0.4rem 0 1rem 1.4rem; }
+  .doc-content ul li { margin-bottom: 0.35rem; font-size: 0.95rem; }
+
+  .placeholder-box { border: 2px dashed var(--border); border-radius: 4px; padding: 3rem 2rem; text-align: center; }
+  .ph-icon { font-size: 2.5rem; margin-bottom: 0.8rem; opacity: 0.4; }
+  .placeholder-box p { font-style: italic; font-size: 0.95rem; color: var(--text-light); margin: 0; }
+
+  .contact-card { background: var(--navy); color: white; border-radius: 2px; padding: 2.5rem 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
+  .contact-info p { font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-bottom: 0.3rem; }
+  .contact-info strong { color: var(--gold-light); font-size: 1rem; }
+
+  footer { background: #111925; color: rgba(255,255,255,0.4); text-align: center; padding: 1.5rem; font-size: 0.8rem; letter-spacing: 0.05em; }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.78rem; }
+    .hero { padding: 3.5rem 1.5rem 3rem; }
+    .doc-content { padding: 1.5rem; }
+    .contact-card { padding: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. Justin Q. Zona</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#documents">Documents</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-rule"></div>
+  <h1>Dr. Justin Q. Zona</h1>
+  <p class="hero-subtitle">Ed.D. &nbsp;·&nbsp; Educator &amp; Leader</p>
+  <p class="hero-tagline">"A dedicated educational leader committed to challenging all students with rigorous, differentiated instruction — and to building the collaborative, ethical communities that make that mission possible."</p>
+  <div class="hero-cta">
+    <a href="#documents" class="btn btn-gold">View Documents</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+</div>
+
+<section id="about">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Educator. Administrator. Leader.</h2>
+  <div class="section-rule"></div>
+  <p>A dedicated and results-driven educational leader with over twenty-five years of experience in teaching, school administration, and central office leadership, seeking to serve as Superintendent of the Wattsburg Area School District. Committed to upholding the district's mission of challenging all students with rigorous, differentiated instruction provided by a caring staff, while fostering a collaborative, student-centered environment through ethical leadership, intentional planning, and strong community engagement.</p>
+  <div class="about-grid">
+    <div class="about-stat"><div class="num">10+</div><div class="lbl">Years in the Classroom</div></div>
+    <div class="about-stat"><div class="num">15+</div><div class="lbl">Years in Administration</div></div>
+    <div class="about-stat"><div class="num">12+</div><div class="lbl">Years in Central Office</div></div>
+    <div class="about-stat"><div class="num">Ed.D.</div><div class="lbl">Educational Leadership, Univ. of Pittsburgh</div></div>
+  </div>
+</section>
+
+<div class="docs-section" id="documents">
+  <div class="docs-inner">
+    <p class="section-label">Professional Materials</p>
+    <h2 class="section-title">Documents</h2>
+    <div class="section-rule"></div>
+
+    <div class="doc-tabs">
+      <button class="doc-tab active" onclick="showTab('cover-letter',this)">Cover Letter</button>
+      <button class="doc-tab" onclick="showTab('resume',this)">Résumé</button>
+      <button class="doc-tab" onclick="showTab('references',this)">References</button>
+      <button class="doc-tab" onclick="showTab('philosophy',this)">Philosophy of Education</button>
+      <button class="doc-tab" onclick="showTab('certificate',this)">Superintendent Certificate</button>
+      <button class="doc-tab" onclick="showTab('apple',this)">Apple Success Story</button>
+    </div>
+
+    <!-- COVER LETTER -->
+    <div class="doc-panel active" id="cover-letter">
+      <div class="doc-content">
+        <h2>Cover Letter</h2>
+        <p class="doc-subtitle">Wattsburg Area School District — Superintendent Candidacy</p>
+        <p>To Whom It May Concern,</p>
+        <p>I am writing to express my strong interest in the position of Superintendent of the Wattsburg Area School District. I am currently the Assistant to the Superintendent with the Fairview School District and an Adjunct Professor at Gannon University. My educational experience includes ten years of teaching science in the classroom and fifteen years in administration, with twelve of those years in central office. I am deeply committed to the mission of the Wattsburg Area School District — to challenge all students with rigorous, differentiated instruction provided by a caring staff — and I believe my background positions me to advance that mission with purpose and integrity.</p>
+        <p>My educational background consists of an Undergraduate Degree, a Master's Degree, and an Administration K-12 Certificate from Gannon University. Most recently, I was awarded an Ed.D. in Educational Leadership from the University of Pittsburgh.</p>
+        <p>Throughout my twelve years in central office, I have demonstrated the kind of visible, active leadership that builds trust across an entire school community. I have led our district to be one of the highest-performing in Pennsylvania, and I have done so by remaining present and engaged — working closely with our Board of Directors, our School Solicitor, union leadership, teachers, and community members alike. I have regularly led board meetings in our Superintendent's absence and have served as the person in charge of the district during those periods, reinforcing my commitment to transparent, collaborative governance between administration and the school board.</p>
+        <p>A cornerstone of my leadership philosophy is the belief that meaningful, student-centered education requires intentional short-term and long-term planning. I have extensive experience in budgeting, curriculum development, assessment techniques, teacher evaluation, collective bargaining agreements, and hiring practices. I have led a successful initiative to make our district an iPad 1:1 school for grades K-12, and our high school and middle school have both earned recognition as Apple Distinguished Schools — a testament to a sustained, forward-thinking transformation of teaching and learning.</p>
+        <p>I am equally committed to cultivating a professional culture grounded in ethical decision-making and positive community relationships. My service on the board of the Fairview School Foundation and the Asbury Woods Nature Center has strengthened my ability to engage with a wide range of stakeholders and advocate for decisions that serve the broader good. I understand that a superintendent must not only lead within school walls, but must also be a visible and trusted presence throughout the region — and that is a responsibility I embrace wholeheartedly.</p>
+        <p>I am confident that my proven experience as a teacher, school administrator, and central office leader — combined with my dedication to rigorous instruction, collaborative communication, and ethical leadership — would make me a strong asset to the Wattsburg Area School District and the students and families it serves.</p>
+        <p>Please feel free to contact me at 814-769-1952 at your earliest convenience. Thank you for your time and consideration.</p>
+        <p>Sincerely,<br/><strong>Dr. Justin Q. Zona</strong></p>
+      </div>
+    </div>
+
+    <!-- RESUME -->
+    <div class="doc-panel" id="resume">
+      <div class="doc-content">
+        <h2>Dr. Justin Q. Zona</h2>
+        <p class="doc-subtitle">Résumé &nbsp;·&nbsp; Educational Leadership</p>
+
+        <h3>Professional Goal</h3>
+        <p>A dedicated and results-driven educational leader with over twenty-five years of experience in teaching, school administration, and central office leadership, seeking to serve as Superintendent of the Wattsburg Area School District. Committed to upholding the district's mission of challenging all students with rigorous, differentiated instruction provided by a caring staff, while fostering a collaborative, student-centered environment through ethical leadership, intentional planning, and strong community engagement.</p>
+
+        <h3>Education</h3>
+        <h4>University of Pittsburgh — Pittsburgh, PA</h4>
+        <ul>
+          <li>Educational Doctorate in School Leadership</li>
+          <li>PA Superintendent PK-12 Letter of Eligibility</li>
+        </ul>
+        <h4>Gannon University — Erie, PA</h4>
+        <ul>
+          <li>Pennsylvania Curriculum Supervisor Certification</li>
+          <li>Pennsylvania K-12 Supervision and Administration Certification</li>
+          <li>Master of Education in Curriculum and Instruction</li>
+          <li>Bachelor of Science in General Science / Secondary Education</li>
+          <li>Pennsylvania General Science Secondary Teaching Certificate</li>
+        </ul>
+
+        <h3>Administrative Experience</h3>
+        <h4>Fairview School District — Fairview, PA</h4>
+        <p class="role">Assistant to the Superintendent &nbsp;|&nbsp; September 2025–Present</p>
+        <p class="role">Director of Curriculum, Instruction, and Assessment &nbsp;|&nbsp; October 2013–2024</p>
+        <ul>
+          <li>Led strategic initiatives that contributed to Fairview School District becoming one of the top-performing public-school districts in Pennsylvania, with Fairview High School consistently ranked among the state's best.</li>
+          <li>Spearheaded the district's successful application and recognition as an Apple Distinguished School at both the middle and high school levels, demonstrating innovation in 1:1 learning environments and instructional technology integration.</li>
+          <li>Designed and implemented a comprehensive, uniform hiring process that improved recruitment outcomes and positioned the district to attract and retain high-quality educators and support staff.</li>
+          <li>Developed and expanded a robust K–12 STEM program, including coding, robotics, and computer science, ensuring vertical alignment and early exposure to future-ready skills.</li>
+          <li>Founded and continue to oversee five career academies at the high school level — STEM, Business, Medical, Arts/Communications, and Human Services — providing students with career-aligned pathways and industry-informed curricula.</li>
+          <li>Cultivated strategic partnerships with local universities to enhance course offerings, dual enrollment opportunities, and educator professional learning.</li>
+          <li>Championed the development and rollout of Instructional Support Teachers (ISTs) across the district to provide targeted, data-driven interventions and enrichment.</li>
+          <li>Directed the planning and implementation of a district-wide 1:1 iPad deployment, transforming teaching and learning practices and supporting digital equity.</li>
+          <li>Served as lead administrator for state assessments and curriculum compliance, ensuring alignment with Pennsylvania Core Standards.</li>
+          <li>Guided all professional development initiatives, aligning educator growth with district goals and instructional best practices.</li>
+          <li>Managed federal programs and state grants, strategically allocating resources to maximize student achievement.</li>
+          <li>Oversaw the creation and execution of the district's comprehensive plan, ensuring alignment with state mandates, community needs, and district goals.</li>
+          <li>Served as district liaison to the Fairview School Foundation Board, collaborating to secure philanthropic support for key initiatives.</li>
+          <li>Worked with Allegheny Health Network to bring a mental health ecosystem to the district to support students and staff.</li>
+          <li>Collaborated with district leadership and architects to oversee a major high school classroom addition, resulting in 30 new instructional spaces and a comprehensive renovation of the gymnasium, cafeteria, and auditorium.</li>
+          <li>Led the curricular transition to Pennsylvania's new STEELS science standards and directed the pilot and adoption of Amplify CKLA as the district's core K–4 ELA resource, supporting the Science of Reading.</li>
+        </ul>
+
+        <h4>Fairview School District — Fairview, PA</h4>
+        <p class="role">Middle School Assistant Principal, Grades 5–8 &nbsp;|&nbsp; March 2010–October 2013</p>
+        <ul>
+          <li>Served as the district's PIMS Administrator, ensuring accurate and timely state reporting of student data.</li>
+          <li>Oversaw all student discipline in alignment with district policy, fostering a safe and supportive school environment.</li>
+          <li>Launched a distance learning Mandarin Chinese elective at the middle and high school levels, expanding world language offerings.</li>
+          <li>Chaired the committee that earned National Certification for Bullying Prevention through the Olweus model — one of only seven schools in the U.S. to receive this distinction.</li>
+          <li>Designed and led implementation of a school-wide anti-bullying and character education program involving all certified staff.</li>
+        </ul>
+
+        <h3>Adjunct Instructor Experience</h3>
+        <h4>Gannon University — Erie, PA</h4>
+        <p class="role">Adjunct Lecturer &nbsp;|&nbsp; Spring 2020–Present</p>
+        <ul>
+          <li>Curriculum &amp; Instruction Master's Program — Learning Theory</li>
+          <li>K-12 Administrative Leadership Program — Principal as an Agent of Change</li>
+          <li>Curriculum Supervisor Program — School Community Relations; School Personnel</li>
+        </ul>
+
+        <h3>Teaching Experience</h3>
+        <h4>Deer Lakes School District — Russellton, PA &nbsp;|&nbsp; August 2003–March 2010</h4>
+        <ul>
+          <li>8th Grade Earth Science Teacher</li>
+          <li>Middle School Faculty Manager / Assistant Athletic Director (2007–2010)</li>
+          <li>Varsity Baseball Coach (2008–2010); JV Golf Coach (2006–2009)</li>
+        </ul>
+        <h4>Suffolk County Public Schools — Suffolk, VA &nbsp;|&nbsp; August 2000–June 2003</h4>
+        <ul>
+          <li>Lakeland High School — AP Environmental Science (11th &amp; 12th Grade)</li>
+          <li>9th Grade Earth Science Teacher</li>
+          <li>Ecology Club Supervisor</li>
+        </ul>
+
+        <h3>Professional Affiliations</h3>
+        <ul>
+          <li>Pennsylvania Inspired Leadership Program — Principal Induction Program</li>
+          <li>Asbury Woods — Board Member</li>
+          <li>Leadership Erie</li>
+          <li>Member, Pennsylvania Association of Supervision and Curriculum</li>
+          <li>Member, ASCD</li>
+        </ul>
+
+        <p style="margin-top:1.5rem; font-style:italic; color:var(--text-light); font-size:0.88rem;">References available upon request.</p>
+      </div>
+    </div>
+
+    <!-- REFERENCES -->
+    <div class="doc-panel" id="references">
+      <div class="doc-content">
+        <h2>References</h2>
+        <p class="doc-subtitle">Available Upon Request</p>
+        <div class="placeholder-box">
+          <div class="ph-icon">📋</div>
+          <p>Professional references are available upon request.<br/>Please contact Dr. Zona directly at <strong>814-769-1952</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHILOSOPHY -->
+    <div class="doc-panel" id="philosophy">
+      <div class="doc-content">
+        <h2>Philosophy of Education</h2>
+        <p class="doc-subtitle">Dr. Justin Q. Zona</p>
+        <p>My philosophy of education centers around prioritizing the needs and well-being of students. As an educator in a public school, I have dedicated myself to making a positive impact on the lives of young people. Therefore, it is crucial that I consistently put students first in my decision-making. Here are some practical steps I take to accomplish this:</p>
+
+        <h3>Core Principles</h3>
+
+        <h4>Build Positive Relationships</h4>
+        <p>Develop meaningful connections with students, colleagues, and parents. Treat everyone with respect, regardless of their demographics, beliefs, and background. Show empathy, actively listen, and communicate effectively to foster trust and understanding.</p>
+
+        <h4>Address Social, Emotional, and Mental Health Needs</h4>
+        <p>Recognize and support students' social, emotional, and mental well-being. Implement strategies to promote positive mental health, such as mindfulness exercises, counseling services, and access to resources. Be attuned to students' needs and provide appropriate interventions when necessary.</p>
+
+        <h4>Provide a Rigorous Teaching and Learning Environment</h4>
+        <p>Set high expectations for academic achievement and offer challenging and engaging learning experiences. Differentiate instruction to accommodate diverse learning styles and abilities. Foster critical thinking, creativity, and independent learning skills.</p>
+
+        <h4>Commit to Hiring the Very Best Employees</h4>
+        <p>Recruit and retain highly qualified teachers and staff who are passionate, knowledgeable, and dedicated to student success. Create a supportive work environment that values collaboration, ongoing professional growth, and opportunities for advancement.</p>
+
+        <h4>Collaborate with Local Organizations and Businesses</h4>
+        <p>Establish partnerships with community organizations, businesses, and professionals to enhance students' educational experiences. Seek opportunities for internships, mentorships, and real-world learning that align with students' interests and career goals.</p>
+
+        <h4>Commit to Professional Development</h4>
+        <p>Invest in the continuous growth and development of educators through ongoing professional learning opportunities. Stay abreast of current research, best practices, and emerging technologies to improve instructional strategies and student outcomes.</p>
+
+        <h4>Model Positive Behavior and Listen</h4>
+        <p>Lead by example and demonstrate the values and behaviors you expect from students. Be open-minded, approachable, and responsive to students' perspectives and ideas. Actively listen to their voices, involve them in decision-making processes, and encourage their active participation in their own education.</p>
+
+        <p style="margin-top:1.8rem; padding-top:1.2rem; border-top:1px solid var(--border); font-style:italic; color:var(--text-light); font-size:0.95rem;">By consistently prioritizing students in decision-making and modeling this belief in daily actions, a quality education community can flourish. This approach fosters a student-centered environment that supports academic success, personal growth, and the overall well-being of each student.</p>
+
+        <p style="margin-top:1rem;"><strong>Dr. Justin Q. Zona</strong></p>
+      </div>
+    </div>
+
+    <!-- APPLE SUCCESS STORY -->
+    <div class="doc-panel" id="apple">
+      <div class="doc-content">
+        <h2>Apple Success Story</h2>
+        <p class="doc-subtitle">Fairview School District — Apple Distinguished School</p>
+
+        <p>Under Dr. Zona's leadership as Director of Curriculum, Instruction, and Assessment, Fairview School District earned recognition as an <strong>Apple Distinguished School</strong> at both the middle and high school levels — a distinction awarded to institutions that demonstrate innovation, leadership, and educational excellence through the use of Apple technology.</p>
+
+        <h3>Success Story Feature</h3>
+        <p>Fairview School District was featured by Apple as a success story highlighting the district's transformation of teaching and learning through its 1:1 iPad program. Read the full feature directly on Apple's website:</p>
+
+        <a href="https://www.apple.com/education/k12/success-stories/fairview/" target="_blank"
+          style="display:inline-flex; align-items:center; gap:0.6rem; margin: 0.5rem 0 1.8rem; padding: 0.8rem 1.6rem; background: var(--navy); color: white; text-decoration: none; border-radius: 2px; font-size: 0.9rem; letter-spacing: 0.05em; transition: background 0.2s;"
+          onmouseover="this.style.background='#2a3d6e'" onmouseout="this.style.background='var(--navy)'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Read the Fairview Apple Success Story
+        </a>
+
+        <h3>About the Apple Distinguished School Program</h3>
+        <p>Apple Distinguished Schools are centers of innovation, leadership, and educational excellence. Schools earn this recognition by demonstrating:</p>
+        <ul>
+          <li>A clear vision for how technology transforms learning</li>
+          <li>Evidence of innovative learning environments with measurable results</li>
+          <li>A commitment to sharing knowledge and best practices with other educators</li>
+          <li>Creative use of Apple technology to foster student engagement and achievement</li>
+        </ul>
+
+        <p style="margin-top:1.8rem; padding-top:1.2rem; border-top:1px solid var(--border); font-style:italic; color:var(--text-light); font-size:0.88rem;">Fairview School District earned Apple Distinguished School status at both the middle and high school levels under Dr. Zona's instructional leadership.</p>
+      </div>
+    </div>
+
+    <!-- SUPERINTENDENT CERTIFICATE -->
+    <div class="doc-panel" id="certificate">
+      <div class="doc-content">
+        <h2>Superintendent Letter of Eligibility</h2>
+        <p class="doc-subtitle">Commonwealth of Pennsylvania — Department of Education</p>
+
+        <p>The Pennsylvania Department of Education, Bureau of School Leadership and Teacher Quality has evaluated the education and employment experience of Dr. Justin Q. Zona in accordance with Pennsylvania School Code and hereby confirms that he has satisfied the requirements for issuance of a Letter of Eligibility.</p>
+
+        <p>This Letter of Eligibility verifies administrative qualifications to receive a commission in accordance with Pennsylvania School Code and serve as a superintendent or assistant superintendent in the public schools of the Commonwealth of Pennsylvania.</p>
+
+        <h3>Certificate Details</h3>
+        <h4>Eligibility Area</h4>
+        <p>Superintendent PK-12 (1150)</p>
+        <h4>Date Issued</h4>
+        <p>April 1, 2018</p>
+        <h4>Issuing Authority</h4>
+        <p>Commonwealth of Pennsylvania, Department of Education<br/>Authorized by the Secretary of Education</p>
+        <h4>PPID</h4>
+        <p>8570945</p>
+
+        <p style="margin-top:1.8rem; padding-top:1.2rem; border-top:1px solid var(--border); font-size:0.88rem; color:var(--text-light); font-style:italic;">The validity and active status of this certification may be officially verified through the Pennsylvania Teacher Information Management System (TIMS) at <a href="http://www.teachercertification.pa.gov" target="_blank" style="color:var(--gold);">www.teachercertification.pa.gov</a>.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Contact</h2>
+  <div class="section-rule"></div>
+  <p>I welcome the opportunity to connect with members of the Wattsburg Area School District community, board members, and any others interested in my candidacy.</p>
+  <div class="contact-card">
+    <div class="contact-info"><p>Phone</p><strong>814-769-1952</strong></div>
+    <div class="contact-info"><p>Current Position</p><strong>Assistant to the Superintendent — Fairview School District</strong></div>
+    <div class="contact-info"><p>Adjunct Faculty</p><strong>Gannon University</strong></div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Dr. Justin Q. Zona &nbsp;·&nbsp; All Rights Reserved</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.doc-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.doc-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
